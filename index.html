@@ -1,13 +1,52 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T6MZQC85');</script>
-<!-- End Google Tag Manager -->
+<!-- Cookies: medicao (Google Tag Manager) so carrega apos o aceite -->
+<style>
+#to-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:720px;margin:0 auto;background:#122033;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;display:none}
+#to-cookie p{margin:0 0 12px}#to-cookie a{color:#8fc1ff}
+#to-cookie .to-btns{display:flex;gap:10px;flex-wrap:wrap}
+#to-cookie button{font:inherit;font-weight:600;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+#to-cookie button.to-ok{background:#2578d6;border-color:#2578d6}
+</style>
+<script>
+(function(){
+  var KEY='to_cookie_consent', GTM='GTM-T6MZQC85';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  var loaded=false;
+  function loadGTM(){
+    if(loaded)return;loaded=true;
+    gtag('consent','update',{analytics_storage:'granted'});
+    dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtm.js?id='+GTM;
+    document.head.appendChild(s);
+  }
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function box(){return document.getElementById('to-cookie')}
+  function build(){
+    if(box())return box();
+    var d=document.createElement('div');d.id='to-cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Aviso de cookies');
+    d.innerHTML='<p>Usamos cookies para medir as visitas e melhorar este site. Você pode aceitar ou recusar. Veja a <a href="https://web.totalobras.com.br/privacidade.html">Política de Privacidade</a>.</p><div class="to-btns"><button type="button" class="to-ok">Aceitar</button><button type="button" class="to-no">Recusar</button></div>';
+    d.querySelector('.to-ok').onclick=function(){set('granted');d.style.display='none';loadGTM();};
+    d.querySelector('.to-no').onclick=function(){set('denied');d.style.display='none';};
+    document.body.appendChild(d);return d;
+  }
+  window.totalObrasCookies=function(){build().style.display='block';};
+  function init(){
+    var c=get();
+    if(c==='granted'){loadGTM();}
+    else if(c!=='denied'){build().style.display='block';}
+    var p=document.getElementById('cookie-prefs');
+    if(p)p.addEventListener('click',function(e){e.preventDefault();window.totalObrasCookies();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- Fim cookies -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Total Obras: sistema para propostas, orçamentos, gestão comercial, financeiro e organização de serviços para arquitetura, engenharia e empresas técnicas." />
@@ -1057,10 +1096,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6MZQC85"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#inicio" aria-label="Total Obras">
@@ -1566,7 +1601,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container footer-row">
       <div><strong>Total Obras</strong><br />Plataforma Modular</div>
       <div>Contato: (67) 99972-1591<br /><a href="https://www.instagram.com/totalobras.app" target="_blank" rel="noopener" aria-label="Instagram do Total Obras" style="display:inline-flex;align-items:center;gap:6px;margin-top:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@totalobras.app</a></div>
-      <div>&copy; <span id="currentYear"></span> Total Obras<br /><a href="/guia/">Guia de uso</a> &middot; <a href="https://web.totalobras.com.br/privacidade.html">Pol&iacute;tica de Privacidade</a></div>
+      <div>&copy; <span id="currentYear"></span> Total Obras<br /><a href="/guia/">Guia de uso</a> &middot; <a href="https://web.totalobras.com.br/privacidade.html">Pol&iacute;tica de Privacidade</a> &middot; <a href="#" id="cookie-prefs">Cookies</a></div>
     </div>
   </footer>
 
